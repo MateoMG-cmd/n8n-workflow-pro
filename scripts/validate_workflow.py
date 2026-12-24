@@ -119,7 +119,8 @@ def main():
             elif "return" not in code:
                 errors.append(f"Code node '{nm}': no return statement")
             elif js and "json" not in js.split("return")[-1] and "$input" not in js.split("return")[-1] \
-                    and not re.search(r"return\s+(items|\$input|out|results|result|output)", js):
+                    and not re.search(r"return\s+(items|\$input|out|results|result|output)", js) \
+                    and not (re.search(r"return\s+[A-Za-z_$][\w$]*\s*;?\s*}?\s*$", js) and re.search(r"\bjson\s*:", js)):
                 warnings.append(f"Code node '{nm}': check it returns items shaped as {{ json: ... }}")
 
         if t == "n8n-nodes-base.splitInBatches":
@@ -131,6 +132,36 @@ def main():
                 errors.append(f"Webhook '{nm}' uses responseNode but no Respond to Webhook node exists")
         if t == "n8n-nodes-base.if" and len(conns.get(nm, {}).get("main", [])) < 1:
             warnings.append(f"IF '{nm}' has no outgoing connections")
+
+    # two webhooks can't share method + path
+    hooks = Counter(((n.get("parameters") or {}).get("httpMethod", "GET"), str((n.get("parameters") or {}).get("path")).strip("/"))
+                    for n in nodes if n.get("type") == "n8n-nodes-base.webhook" and not n.get("disabled")
+                    and isinstance((n.get("parameters") or {}).get("httpMethod", "GET"), str))
+    for (method, path), c in hooks.items():
+        if c > 1:
+            errors.append(f"{c} webhooks share {method} /{path}: n8n refuses to publish the workflow")
+
+    # canvas: nodes on top of each other, notes that cut across other notes
+    placed = [n for n in nodes if isinstance(n.get("position"), list) and len(n["position"]) == 2
+              and all(isinstance(v, (int, float)) for v in n["position"])]
+    boxes, notes = [], []
+    for n in placed:
+        x, y = n["position"]
+        if str(n.get("type")).endswith("stickyNote"):
+            np = n.get("parameters") or {}
+            notes.append((n.get("name"), x, y, x + (np.get("width") or 240), y + (np.get("height") or 160)))
+        else:
+            boxes.append((n.get("name"), x, y))
+    for i, (an, ax, ay) in enumerate(boxes):
+        for bn, bx, by in boxes[i + 1:]:
+            if abs(ax - bx) < 96 and abs(ay - by) < 96:
+                warnings.append(f"nodes '{an}' and '{bn}' overlap on the canvas")
+    for i, (an, x0, y0, x1, y1) in enumerate(notes):
+        for bn, u0, v0, u1, v1 in notes[i + 1:]:
+            cross = x0 < u1 and u0 < x1 and y0 < v1 and v0 < y1
+            nested = (x0 <= u0 and y0 <= v0 and x1 >= u1 and y1 >= v1) or (u0 <= x0 and v0 <= y0 and u1 >= x1 and v1 >= y1)
+            if cross and not nested:
+                warnings.append(f"sticky notes '{an}' and '{bn}' overlap on the canvas")
 
     # connection integrity
     incoming = Counter()

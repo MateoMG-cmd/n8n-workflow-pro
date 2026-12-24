@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -410 1236 960" width="1236" height="960" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif"><title>API - Alta de leads</title><defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b7bcc6"/></marker></defs><rect x="-90" y="-410" width="1236" height="960" rx="14" fill="#15171c"/><rect x="-40" y="-380" width="520" height="300" rx="8" fill="#1f5a38"/>
+<text x="-24" y="-346" font-size="20" fill="#fff" text-anchor="start" font-weight="700">API - Alta de leads</text>
+<text x="-24" y="-318" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Qué hace: recibe un lead por POST, valida el email, lo guarda en</text>
+<text x="-24" y="-298" font-size="14" fill="#fff" text-anchor="start" font-weight="400">el CRM y responde JSON.</text>
+<text x="-24" y="-278" font-size="14" fill="#fff" text-anchor="start" font-weight="400"></text>
+<text x="-24" y="-258" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Antes de activar</text>
+<text x="-24" y="-238" font-size="14" fill="#fff" text-anchor="start" font-weight="400">1. Asigna credencial *Header Auth* al Webhook (header X-API-</text>
+<text x="-24" y="-218" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Key).</text>
+<text x="-24" y="-198" font-size="14" fill="#fff" text-anchor="start" font-weight="400">2. Asigna credencial al nodo *Guardar en CRM*.</text>
+<text x="-24" y="-178" font-size="14" fill="#fff" text-anchor="start" font-weight="400">3. Enlaza un workflow de errores en Settings &gt; Error workflow.</text>
+<text x="-24" y="-158" font-size="14" fill="#fff" text-anchor="start" font-weight="400"></text>
+<text x="-24" y="-138" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Probar: curl -X POST &lt;URL de test&gt; -H &#x27;X-API-Key: ...&#x27; -d</text>
+<text x="-24" y="-118" font-size="14" fill="#fff" text-anchor="start" font-weight="400">&#x27;{&quot;email&quot;:&quot;a@b.com&quot;}&#x27;</text>
+<path d="M96 48.0 C150 48.0 186 48 234 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M336 48.0 C390 48.0 426 48 474 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M576 32.0 C630 32.0 666 48 714 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M576 64.0 C630 64.0 666 408 714 408" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M816 32.0 C870 32.0 906 48 954 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M816 64.0 C870 64.0 906 228 954 228" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<rect x="0" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="48" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">⚡</text>
+<text x="48" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Recibir lead</text>
+<rect x="240" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="288" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">✎</text>
+<text x="288" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Normalizar datos</text>
+<rect x="480" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="528" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">⑂</text>
+<text x="528" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">¿Email válido?</text>
+<rect x="720" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="768" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↗</text>
+<text x="768" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Guardar en CRM</text>
+<rect x="960" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="1008" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↩</text>
+<text x="1008" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Responder OK</text>
+<rect x="720" y="360" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="768" y="421" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↩</text>
+<text x="768" y="476" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Responder 400</text>
+<rect x="960" y="180" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="1008" y="241" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↩</text>
+<text x="1008" y="296" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Responder 502</text></svg>

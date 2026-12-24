@@ -21,6 +21,11 @@
 | Credential "not found" after import | IDs differ between instances | reselect credential in each node |
 | Node shows "?" / unknown type | Wrong type string or community node not installed | correct `type`; install package |
 | Code node can't `require` / read env | Sandboxed task runner, env access blocked by default in newer versions | use native nodes, credentials, or allow list on self-hosted |
+| Publish refused: webhook conflict | Another workflow still holds the same method + path; a CLI unpublish only frees it after a restart | unpublish the old one, restart n8n, publish the new one |
+| Publish refused: referenced workflow not published | `Execute Workflow` points to an unpublished workflow (2.x) | publish the called workflows first, callers last |
+| Imported changes don't run in production | Import saves a draft; the published version is still the old one | publish it, restart if you used the CLI |
+| Two customers' data get mixed | Trigger delivered several items and the sub-workflow was called once for all | split items, call with `mode: each` |
+| Email API returns 200 but nothing arrives | Recipient bounced or is on the provider's suppression list | check the message status at the provider, fix the mailbox or forwarding, remove it from the list, resend |
 
 ## Debug method
 1. Open the failed execution, find the first red node; read the *input* it received, not just the error.

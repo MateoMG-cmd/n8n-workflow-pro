@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -350 1716 735" width="1716" height="735" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif"><title>ETL - Pedidos a almacén (cada hora)</title><defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b7bcc6"/></marker></defs><rect x="-90" y="-350" width="1716" height="735" rx="14" fill="#15171c"/><rect x="-40" y="-320" width="520" height="240" rx="8" fill="#1f5a38"/>
+<text x="-24" y="-286" font-size="20" fill="#fff" text-anchor="start" font-weight="700">ETL horario de pedidos</text>
+<text x="-24" y="-258" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Trae pedidos nuevos de la tienda (API paginada), descarta los ya</text>
+<text x="-24" y="-238" font-size="14" fill="#fff" text-anchor="start" font-weight="400">enviados y los manda al almacén en lotes de 20.</text>
+<text x="-24" y="-218" font-size="14" fill="#fff" text-anchor="start" font-weight="400"></text>
+<text x="-24" y="-198" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Configurar: credenciales de tienda y almacén; ID del workflow de</text>
+<text x="-24" y="-178" font-size="14" fill="#fff" text-anchor="start" font-weight="400">errores en Settings.</text>
+<text x="-24" y="-158" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Idempotencia: el filtro usa pedido_id contra los ya procesados</text>
+<text x="-24" y="-138" font-size="14" fill="#fff" text-anchor="start" font-weight="400">(Data Table / BD).</text>
+<path d="M96 48.0 C150 48.0 186 48 234 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M336 48.0 C390 48.0 426 48 474 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M576 48.0 C630 48.0 666 48 714 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M816 48.0 C870 48.0 906 48 954 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M1056 32.0 C1110 32.0 1146 48 1194 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M1056 64.0 C1110 64.0 1146 228 1194 228" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M1296 212.0 C1370 212.0 1370 355 1248 355 L1008 355 C900 355 900 48 954 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M1296 244.0 C1350 244.0 1386 228 1434 228" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M1536 228.0 C1610 228.0 1610 355 1488 355 L1008 355 C900 355 900 48 954 48" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<rect x="0" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="48" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">⏱</text>
+<text x="48" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Cada hora</text>
+<rect x="240" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="288" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↗</text>
+<text x="288" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Obtener pedidos</text>
+<rect x="480" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="528" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">☰</text>
+<text x="528" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Separar pedidos</text>
+<rect x="720" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="768" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">⑂</text>
+<text x="768" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Solo no enviados</text>
+<rect x="960" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="1008" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↻</text>
+<text x="1008" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Lotes de 20</text>
+<rect x="1200" y="180" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="1248" y="241" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↗</text>
+<text x="1248" y="296" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Enviar a almacén</text>
+<rect x="1440" y="180" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="1488" y="241" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">{ }</text>
+<text x="1488" y="296" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Registrar fallo</text>
+<rect x="1200" y="0" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="1248" y="61" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">{ }</text>
+<text x="1248" y="116" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Resumen</text></svg>

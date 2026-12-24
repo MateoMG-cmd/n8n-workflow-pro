@@ -1,6 +1,6 @@
 # Importar, desplegar y operar
 
-Contenido: importar por UI · desplegar por API pública · pasos tras importar · entregables · versiones de n8n.
+Contenido: importar por UI · desplegar por API pública · publicar por consola (self-hosted 2.x) · pasos tras importar · entregables · versiones de n8n.
 
 ## Importar por la interfaz
 
@@ -34,6 +34,29 @@ Formato aceptado por la API: solo `name`, `nodes`, `connections`, `settings` (+ 
 4. **Cómo probar**: payload/curl y resultado esperado.
 5. **Supuestos** que hiciste y decisiones de diseño relevantes (1–3 puntos).
 6. Una mejora siguiente opcional (no un menú de diez).
+
+## Publicar por consola (self-hosted 2.x)
+
+Dentro del contenedor de n8n:
+
+```bash
+n8n import:workflow --input=flujo.json
+n8n publish:workflow --id=<ID>      # el cambio se aplica al reiniciar n8n
+n8n unpublish:workflow --id=<ID>
+```
+
+- **Importar no publica.** Tras publicar, reinicia y comprueba que `/healthz/readiness` responde y que el flujo quedó activo.
+- **Publica primero los flujos llamados.** n8n rechaza un flujo si alguno de los que llama con `Execute Workflow` no está publicado. Al volver atrás, respeta el mismo orden.
+- **Una dirección de webhook, un solo flujo.** Si otro flujo tiene registrado el mismo método y ruta, la publicación falla. Al sustituir un flujo: despublica el viejo, reinicia para que suelte la ruta y publica el nuevo.
+- **No des por buena la publicación por el mensaje.** Llama al webhook de producción con una petición inofensiva (por ejemplo, un cuerpo vacío que deba dar 400).
+
+### Sustituir un flujo que ya está en uso
+
+1. Copia de seguridad: `n8n export:workflow --backup --output=<carpeta>`.
+2. Prueba el nuevo en un n8n temporal **con el flujo viejo también publicado**; si no, los choques de ruta no aparecen.
+3. Apunta los servicios externos (pagos, mensajería, correo) a servidores simulados durante la prueba.
+4. Despublica el viejo, reinicia, publica el nuevo, reinicia y comprueba.
+5. Si algo falla, vuelve a publicar los anteriores. Cuando todo esté bien, **archiva** los viejos en vez de borrarlos.
 
 ## Compatibilidad de versiones
 

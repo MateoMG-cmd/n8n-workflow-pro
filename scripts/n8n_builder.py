@@ -139,6 +139,7 @@ class Workflow:
         self._by_name = {}
         self._fixed_pos = set()
         self._ai_parent = {}          # sub-nodo IA -> nodo padre
+        self._sections = []           # (nota, nodos) en orden de arriba a abajo
         self.settings = {"executionOrder": "v1", "timezone": timezone,
                          "saveDataSuccessExecution": save_success,
                          "saveDataErrorExecution": save_error,
@@ -363,6 +364,28 @@ class Workflow:
                                        "color": color}, pos=pos)
         return name
 
+    def section(self, title, text, nodes, color=5):
+        """
+        Apartado: nota de color con título y explicación que encierra a `nodes`.
+        Los apartados se apilan de arriba a abajo en el orden en que se crean; dentro de cada uno
+        el flujo va de izquierda a derecha. Los sub-nodos de IA entran solos con su agente.
+        Si usas apartados, todos los nodos deben estar en uno y ninguno puede llevar pos=.
+        color: 1 amarillo, 3 rojo, 4 verde, 5 azul, 7 gris. Repite color por tema, no uno por apartado.
+        """
+        used = {n for _, ns in self._sections for n in ns}
+        if not nodes:
+            raise ValueError(f"section({title!r}): no tiene nodos")
+        for n in nodes:
+            if n not in self._by_name:
+                raise ValueError(f"section({title!r}): el nodo {n!r} no existe")
+            if n in used or list(nodes).count(n) > 1:
+                raise ValueError(f"section({title!r}): el nodo {n!r} está repetido")
+            if n in self._fixed_pos:
+                raise ValueError(f"section({title!r}): quita pos= del nodo {n!r}")
+        note = self.sticky(f"## {title}\n{text}", name=f"Nota: {title}", color=color)
+        self._sections.append((note, list(nodes)))
+        return note
+
     # ------------------------------------------------------------- IA (LangChain)
     def agent(self, name, system_message, prompt="={{ $json.chatInput }}", output_parser=False):
         p = {"promptType": "define", "text": prompt, "options": {"systemMessage": system_message}}
@@ -415,9 +438,51 @@ class Workflow:
         self._ai_parent[sub] = parent
 
     # ---------------------------------------------------------------- layout
+    def _root_parent(self, name):
+        while name in self._ai_parent:
+            name = self._ai_parent[name]
+        return name
+
     def _layout(self):
         names = [n["name"] for n in self.nodes
                  if n["type"] != "n8n-nodes-base.stickyNote" and n["name"] not in self._ai_parent]
+        if self._sections:
+            self._layout_sections(names)
+        else:
+            self._place(names)
+        self._place_notes(names)
+
+    def _layout_sections(self, names):
+        inside = {n for _, ns in self._sections for n in ns}
+        loose = [n for n in names if n not in inside]
+        if loose:
+            raise ValueError(f"Nodos sin apartado: {', '.join(loose)}")
+        blocks = []
+        for note, members in self._sections:
+            main = [n for n in members if n not in self._ai_parent]
+            self._place(main)
+            block = [n["name"] for n in self.nodes
+                     if n["type"] != "n8n-nodes-base.stickyNote" and self._root_parent(n["name"]) in main]
+            pos = [self._by_name[n]["position"] for n in block]
+            left, top = min(p[0] for p in pos), min(p[1] for p in pos)
+            blocks.append((note, block, left, top, max(p[0] for p in pos) - left, max(p[1] for p in pos) - top))
+        width = max(b[4] for b in blocks) + 380          # todas las notas del mismo ancho
+        y = 0
+        for note, block, left, top, _, tall in blocks:
+            text = self._by_name[note]["parameters"]["content"]
+            # Alto del texto: unas 8 px por letra; las líneas largas ocupan varias filas.
+            lines = sum(1 + len(t) * 8 // (width - 40) for t in text.split("\n"))
+            head = 60 + 24 * lines
+            for n in block:
+                px, py = self._by_name[n]["position"]
+                self._by_name[n]["position"] = [px - left + 100, py - top + y + head]
+            height = head + tall + 200                   # espacio para el nombre y la nota del último nodo
+            self._by_name[note]["position"] = [0, y]
+            self._by_name[note]["parameters"].update(width=width, height=height)
+            self._fixed_pos.add(note)
+            y += height + 40
+
+    def _place(self, names):
         edges = defaultdict(list)           # solo conexiones main
         indeg = defaultdict(int)
         for src, kinds in self.connections.items():
@@ -491,7 +556,8 @@ class Workflow:
                 counter[0] += 1
                 lane[n] = counter[0]
 
-        row_h = NODE_H + (AI_ROW_OFFSET if self._ai_parent else 0)
+        has_ai = any(self._root_parent(sub) in names for sub in self._ai_parent)
+        row_h = NODE_H + (AI_ROW_OFFSET if has_ai else 0)
         for n in names:
             if n in self._fixed_pos:
                 continue
@@ -500,7 +566,8 @@ class Workflow:
         # sub-nodos de IA debajo de su padre
         kids = defaultdict(list)
         for sub, parent in self._ai_parent.items():
-            kids[parent].append(sub)
+            if self._root_parent(parent) in names:
+                kids[parent].append(sub)
         for parent, subs in kids.items():
             px, py = self._by_name[parent]["position"]
             for i, s in enumerate(subs):
@@ -508,10 +575,13 @@ class Workflow:
                     continue
                 self._by_name[s]["position"] = [px + int((i - (len(subs) - 1) / 2) * 200), py + AI_ROW_OFFSET]
 
+    def _place_notes(self, names):
         # sticky notes sin posición: arriba a la izquierda del flujo
         placed = [self._by_name[n]["position"] for n in names]
         min_x = min((p[0] for p in placed), default=0)
         min_y = min((p[1] for p in placed), default=0)
+        if self._sections:
+            min_x, min_y = 40, 0
         offset = 0
         for node in self.nodes:
             if node["type"] == "n8n-nodes-base.stickyNote" and node["name"] not in self._fixed_pos:

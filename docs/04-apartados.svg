@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -330 1160 1796" width="1160" height="1796" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif"><title>Pedidos - Flujo completo</title><defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b7bcc6"/></marker></defs><rect x="-30" y="-330" width="1160" height="1796" rx="14" fill="#15171c"/><rect x="0" y="0" width="1100" height="512" rx="8" fill="#1f5a38"/>
+<text x="16" y="34" font-size="20" fill="#fff" text-anchor="start" font-weight="700">1. Entra un pedido</text>
+<text x="16" y="62" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Se activa con el formulario de la web. Revisa los datos, responde y avisa.</text>
+<text x="16" y="82" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Credencial: ninguna.</text>
+<rect x="0" y="552" width="1100" height="512" rx="8" fill="#23468f"/>
+<text x="16" y="586" font-size="20" fill="#fff" text-anchor="start" font-weight="700">2. Enviar correo</text>
+<text x="16" y="614" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Se activa cuando otro apartado pide la tarea «correo».</text>
+<text x="16" y="634" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Credencial: Header Auth de tu servicio de correo.</text>
+<rect x="0" y="1104" width="1100" height="332" rx="8" fill="#6b2323"/>
+<text x="16" y="1138" font-size="20" fill="#fff" text-anchor="start" font-weight="700">3. Si algo falla</text>
+<text x="16" y="1166" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Se activa con cualquier error de este flujo.</text>
+<text x="16" y="1186" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Credencial: la misma del apartado 2.</text>
+<rect x="0" y="-300" width="620" height="220" rx="8" fill="#3b3f46"/>
+<text x="16" y="-266" font-size="20" fill="#fff" text-anchor="start" font-weight="700">Pedidos: flujo completo</text>
+<text x="16" y="-238" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Antes de publicar: elige la credencial de correo y cambia REEMPLAZAR_CORREO.</text>
+<text x="16" y="-218" font-size="14" fill="#fff" text-anchor="start" font-weight="400"></text>
+<text x="16" y="-198" font-size="14" fill="#fff" text-anchor="start" font-weight="400">Probar: curl -X POST &lt;URL de test&gt; -H &#x27;Content-Type: application/json&#x27; -d</text>
+<text x="16" y="-178" font-size="14" fill="#fff" text-anchor="start" font-weight="400">&#x27;{&quot;correo&quot;:&quot;a@b.com&quot;}&#x27;</text>
+<path d="M196 180.0 C250 180.0 286 180 334 180" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M436 164.0 C490 164.0 526 180 574 180" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M436 196.0 C490 196.0 526 360 574 360" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M676 180.0 C730 180.0 766 180 814 180" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M196 732.0 C250 732.0 286 732 334 732" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M436 716.0 C490 716.0 526 732 574 732" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M436 748.0 C490 748.0 526 912 574 912" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<path d="M196 1284.0 C250 1284.0 286 1284 334 1284" fill="none" stroke="#b7bcc6" stroke-width="2" marker-end="url(#f)"/>
+<rect x="100" y="132" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="148" y="193" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">⚡</text>
+<text x="148" y="248" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Recibir pedido</text>
+<rect x="340" y="132" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="388" y="193" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">⑂</text>
+<text x="388" y="248" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Pedido completo</text>
+<rect x="820" y="132" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="868" y="193" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">⇉</text>
+<text x="868" y="248" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Avisar del pedido</text>
+<text x="868" y="265" font-size="12" fill="#d5d8de" text-anchor="middle" font-weight="400">Usa el apartado 2</text>
+<rect x="580" y="132" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="628" y="193" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↩</text>
+<text x="628" y="248" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Responder recibido</text>
+<rect x="580" y="312" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="628" y="373" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↩</text>
+<text x="628" y="428" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Responder incompleto</text>
+<rect x="100" y="684" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="148" y="745" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">▶</text>
+<text x="148" y="800" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Inicio de tarea</text>
+<text x="148" y="817" font-size="12" fill="#d5d8de" text-anchor="middle" font-weight="400">Recibe la tarea y sus datos</text>
+<rect x="340" y="684" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="388" y="745" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">⑂</text>
+<text x="388" y="800" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Es un correo</text>
+<rect x="580" y="684" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="628" y="745" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↗</text>
+<text x="628" y="800" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Enviar correo</text>
+<rect x="580" y="864" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="628" y="925" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">✕</text>
+<text x="628" y="980" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Tarea desconocida</text>
+<text x="628" y="997" font-size="12" fill="#d5d8de" text-anchor="middle" font-weight="400">Falla a la vista</text>
+<rect x="100" y="1236" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="148" y="1297" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">⚠</text>
+<text x="148" y="1352" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Cuando algo falla</text>
+<rect x="340" y="1236" width="96" height="96" rx="12" fill="#23262d" stroke="#d5d8de" stroke-width="2"/>
+<text x="388" y="1297" font-size="34" fill="#ff9b7a" text-anchor="middle" font-weight="400">↗</text>
+<text x="388" y="1352" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Avisar del error</text></svg>
