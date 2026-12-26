@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
-FUERA = {"__pycache__", "tests", "docs", "pyproject.toml", "action.yml"}
+FUERA = {"__pycache__", "salida", "build", "agentleak.egg-info", "tests", "docs", "pyproject.toml", "action.yml"}
 TEXTO = {".md", ".py", ".txt", ".json", ".yml", ".yaml", ""}
 
 
