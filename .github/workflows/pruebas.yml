@@ -1,0 +1,40 @@
+name: pruebas
+on: [push, pull_request]
+jobs:
+  pruebas:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "${{ matrix.python }}"}
+      - name: Pruebas de agentleak
+        run: python -m unittest discover -s skills/agentleak/tests -v
+      - name: Este repo no expone claves
+        run: python skills/agentleak/agentleak.py --falla-en alto
+      - name: Los ejemplos de n8n son válidos
+        shell: bash
+        env: {PYTHONUTF8: "1"}
+        run: |
+          cd skills/n8n-workflow-pro && mkdir -p salida
+          python examples/01_webhook_api.py salida/01.json
+          python examples/02_scheduled_etl.py salida
+          python examples/03_ai_agent.py salida/03.json
+          python examples/04_single_canvas.py salida/04.json
+          for f in salida/*.json; do python scripts/validate_workflow.py "$f"; done
+      - name: Los zips están al día
+        run: python empaquetar.py --revisar
+      - name: agentleak se instala con pip
+        run: |
+          pip install ./skills/agentleak
+          agentleak --version
+      - name: agentleak funciona como Action
+        uses: ./skills/agentleak
+      - name: agentleak funciona con pre-commit
+        run: |
+          pip install pre-commit
+          pre-commit try-repo . agentleak --verbose --all-files

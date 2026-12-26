@@ -1,0 +1,12 @@
+{
+  "name": "mateomg",
+  "owner": { "name": "MateoMG" },
+  "metadata": { "description": "Skills para Claude de MateoMG" },
+  "plugins": [
+    {
+      "name": "claude-skills",
+      "source": "./",
+      "description": "Flujos de n8n listos para importar y revisión de claves expuestas a agentes de IA."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "claude-skills",
+  "version": "1.0.0",
+  "description": "Skills para Claude: flujos de n8n y revisión de claves expuestas a agentes de IA.",
+  "author": { "name": "MateoMG" },
+  "homepage": "https://github.com/MateoMG-cmd/claude-skills",
+  "license": "MIT"
+}

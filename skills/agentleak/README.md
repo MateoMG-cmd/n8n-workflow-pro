@@ -20,7 +20,7 @@ MEDIO  .env
 4 hallazgo(s): 3 alto(s), 1 medio(s).
 ```
 
-Un solo archivo de Python, sin dependencias, que no manda nada a internet.
+Un solo archivo de Python, sin dependencias, que no manda nada a internet. Puedes usarlo solo o como skill de Claude: baja [`agentleak.zip`](../../zips/agentleak.zip) y sigue los pasos de la [página principal](../../README.md#instalar).
 
 ## El problema
 
@@ -65,7 +65,7 @@ y en `.gitignore`. Solo agrega líneas: conserva lo que ya tenías y se puede co
 ## Instalar
 
 ```bash
-pipx install git+https://github.com/MateoMG-cmd/agentleak
+pipx install "git+https://github.com/MateoMG-cmd/claude-skills#subdirectory=skills/agentleak"
 ```
 
 O sin instalar nada: descarga [`agentleak.py`](agentleak.py) y córrelo con `python3 agentleak.py`. Funciona en Windows, macOS y Linux con Python 3.8 o más nuevo.
@@ -88,7 +88,7 @@ Código de salida: `0` sin problemas, `1` si hay hallazgos del nivel indicado (p
 ```yaml
 # .pre-commit-config.yaml
 repos:
-  - repo: https://github.com/MateoMG-cmd/agentleak
+  - repo: https://github.com/MateoMG-cmd/claude-skills
     rev: v1.0.0
     hooks:
       - id: agentleak
@@ -98,7 +98,7 @@ repos:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: MateoMG-cmd/agentleak@v1.0.0
+- uses: MateoMG-cmd/claude-skills/skills/agentleak@v1.0.0
   with:
     falla-en: alto
 ```

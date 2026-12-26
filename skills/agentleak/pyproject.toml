@@ -14,7 +14,7 @@ keywords = ["secrets", "security", "ai-agents", "claude-code", "cursor", "mcp", 
 classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Security", "Environment :: Console"]
 
 [project.urls]
-Homepage = "https://github.com/MateoMG-cmd/agentleak"
+Homepage = "https://github.com/MateoMG-cmd/claude-skills/tree/main/skills/agentleak"
 
 [project.scripts]
 agentleak = "agentleak:main"

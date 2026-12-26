@@ -92,22 +92,7 @@ Los flujos se entregan **apagados**. Pruébalos con tus datos antes de publicarl
 
 ## Instalar
 
-### En Claude
-
-1. En esta página, pulsa **Code → Download ZIP**.
-2. En Claude, abre **Ajustes → Capacidades**.
-3. En **Skills**, pulsa **Subir skill** y elige el zip.
-4. Comprueba que **n8n-workflow-pro** queda encendida.
-
-Necesitas tener activada la ejecución de código. Si no ves la sección de Skills, revisa esa opción en la misma pantalla.
-
-### En Claude Code
-
-```bash
-git clone https://github.com/MateoMG-cmd/n8n-workflow-pro.git ~/.claude/skills/n8n-workflow-pro
-```
-
-Después abre una sesión nueva.
+Baja [`n8n-workflow-pro.zip`](../../zips/n8n-workflow-pro.zip) y sigue los pasos de la [página principal](../../README.md#instalar).
 
 ## Usar
 
