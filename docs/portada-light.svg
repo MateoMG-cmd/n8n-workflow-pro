@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="320" viewBox="0 0 1012 320" role="img" aria-label="Claude Skills: herramientas que le enseñan a Claude a hacer bien una tarea"><title>Claude Skills: herramientas que le enseñan a Claude a hacer bien una tarea</title>
+<rect x="1" y="1" width="1010" height="318" rx="16" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="48" y="132" font-size="72" font-weight="800" fill="#1f2328" text-anchor="start" font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif" xml:space="preserve">Claude</text>
+<text x="48" y="204" font-size="72" font-weight="800" fill="#1a7f37" text-anchor="start" font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif" xml:space="preserve">Skills</text>
+<text x="48" y="252" font-size="22" font-weight="400" fill="#59636e" text-anchor="start" font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif" xml:space="preserve">Enséñale a Claude a hacer</text>
+<text x="48" y="280" font-size="22" font-weight="400" fill="#59636e" text-anchor="start" font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif" xml:space="preserve">bien una tarea concreta.</text>
+<rect x="440" y="40" width="524" height="108" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="464" y="82" font-size="21" font-weight="600" fill="#1f2328" text-anchor="start" font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif" xml:space="preserve">Hazme un flujo que guarde mis pedidos</text>
+<path d="M466 112l6 6 11-13" fill="none" stroke="#1a7f37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="496" y="119" font-size="19" fill="#59636e" font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif"><tspan font-weight="700" fill="#1a7f37">pedidos.json</tspan> listo para importar en n8n</text>
+<rect x="440" y="172" width="524" height="108" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="464" y="214" font-size="21" font-weight="600" fill="#1f2328" text-anchor="start" font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif" xml:space="preserve">¿Claude puede ver mis claves?</text>
+<path d="M466 244l6 6 11-13" fill="none" stroke="#1a7f37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="496" y="251" font-size="19" fill="#59636e" font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif"><tspan font-weight="700" fill="#1a7f37">4 hallazgos</tspan> explicados, con su solución</text>
+</svg>
